@@ -10,8 +10,11 @@ public class CurrentAccount extends Account implements Taxable {
         this.monthlyFee = monthlyFee;
     }
 
+    // TODO: Implement calculateTax()
+    // Current accounts pay tax on their monthly fee
+    // Return: monthlyFee * 0.10
     @Override
     public double calculateTax() {
-        return monthlyFee * 0.10;
+        // TODO: Implement this method
     }
 }

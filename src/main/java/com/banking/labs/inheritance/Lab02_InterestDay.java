@@ -8,37 +8,34 @@ public class Lab02_InterestDay {
 
     public static void main(String[] args) {
 
-        BankAccount[] accounts = new BankAccount[3];
-        accounts[0] = new SavingsAccount("ACC-001", "Alice", 1000.00, 4.5);
-        accounts[1] = new CurrentAccount("ACC-002", "Bob", 500.00, 200.00);
-        accounts[2] = new SavingsAccount("ACC-003", "Carol", 3000.00, 4.5);
+        // TODO 1: Create a BankAccount[] array of size 3
+        // Store a mix of SavingsAccount and CurrentAccount objects:
+        //   [0] = SavingsAccount("ACC-001", "Alice", 1000.00, 4.5)
+        //   [1] = CurrentAccount("ACC-002", "Bob", 500.00, 200.00)
+        //   [2] = SavingsAccount("ACC-003", "Carol", 3000.00, 4.5)
+
 
         System.out.println("=== Interest Day ===");
 
-        for (int i = 0; i < accounts.length; i++) {
-            System.out.println("BEFORE : " + accounts[i].getDetails());
-        }
+        // TODO 2: Loop through the array and print BEFORE balances
+        // Print: "BEFORE : " + account.getDetails()
+
 
         System.out.println("------------------------------");
         System.out.println("Applying interest to eligible accounts...");
 
-        for (int i = 0; i < accounts.length; i++) {
-            if (accounts[i] instanceof SavingsAccount) {
-                SavingsAccount sa = (SavingsAccount) accounts[i];
-                sa.applyInterest();
-            }
-        }
+        // TODO 3: Loop again. For each account:
+        //   - Use instanceof to check if it is a SavingsAccount
+        //   - If yes, cast it and call applyInterest()
 
-        for (int i = 0; i < accounts.length; i++) {
-            System.out.println("AFTER  : " + accounts[i].getDetails());
-        }
+
+        // TODO 4: Loop and print AFTER balances
+        // Print: "AFTER  : " + account.getDetails()
+
 
         System.out.println("------------------------------");
 
-        double total = 0;
-        for (int i = 0; i < accounts.length; i++) {
-            total += accounts[i].getBalance();
-        }
-        System.out.printf("Total balances: %.2f%n", total);
+        // TODO 5: Calculate and print the total of all balances
+        // Print: "Total balances: %.2f"
     }
 }

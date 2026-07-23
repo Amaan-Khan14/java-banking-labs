@@ -26,35 +26,15 @@ public class Lab03_FinancialContracts {
 
             String interestStr;
             double tax = 0;
-            String type;
 
-            if (acc instanceof SavingsAccount) {
-                type = "Savings";
-            } else if (acc instanceof CurrentAccount) {
-                type = "Current";
-            } else if (acc instanceof FixedDepositAccount) {
-                type = "FixedDep";
-            } else {
-                type = "Unknown";
-            }
+            // TODO: Check if the account is InterestBearing
+            // If yes, call calculateInterest() and add to totalInterest
+            // If no, set interestStr to "N/A"
 
-            if (acc instanceof InterestBearing) {
-                InterestBearing ib = (InterestBearing) acc;
-                double interest = ib.calculateInterest();
-                interestStr = String.format("%.2f", interest);
-                totalInterest += interest;
-            } else {
-                interestStr = "N/A";
-            }
+            // TODO: Check if the account is Taxable
+            // If yes, call calculateTax() and add to totalTax
 
-            if (acc instanceof Taxable) {
-                Taxable t = (Taxable) acc;
-                tax = t.calculateTax();
-                totalTax += tax;
-            }
-
-            System.out.printf("%s | %-7s | %-11s | Interest: %-6s| Tax: %.2f%n",
-                acc.getAccountNumber(), acc.getHolderName(), type, interestStr, tax);
+            // Print: "ACC-001 | Alice   | Savings     | Interest: 45.00 | Tax: 4.50"
         }
 
         System.out.println("------------------------------");

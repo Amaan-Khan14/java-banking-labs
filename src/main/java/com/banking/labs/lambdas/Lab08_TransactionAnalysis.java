@@ -21,37 +21,28 @@ public class Lab08_TransactionAnalysis {
 
         System.out.println("=== Transaction Analysis ===");
 
-        System.out.println("--- All Transactions (Consumer + forEach) ---");
+        // TODO 1: Create a Consumer<Transaction> that prints each transaction
+        // Format: "TXN-001 | ACC-001 | DEPOSIT    | 1500.00"
+        // Then call transactions.forEach(printer)
+        // Header: "--- All Transactions (Consumer + forEach) ---"
 
-        Consumer<Transaction> printer = txn ->
-            System.out.printf("%s | %s | %-10s | %.2f%n",
-                txn.getTxnId(), txn.getAccountNumber(),
-                txn.getType(), txn.getAmount());
-
-        transactions.forEach(printer);
 
         System.out.println("--- Suspicious Transactions (Predicate: amount > 1000) ---");
 
-        Predicate<Transaction> isSuspicious = txn -> txn.getAmount() > 1000.00;
+        // TODO 2: Create a Predicate<Transaction> called "isSuspicious"
+        // It should return true if txn.getAmount() > 1000.00
+        // Loop through transactions, test each one with isSuspicious.test(txn)
+        // If true, print: "[FLAGGED] TXN-001 | 1500.00"
 
-        for (Transaction txn : transactions) {
-            if (isSuspicious.test(txn)) {
-                System.out.printf("[FLAGGED] %s | %.2f%n",
-                    txn.getTxnId(), txn.getAmount());
-            }
-        }
 
         System.out.println("--- Category Mapping (Function) ---");
 
-        Function<Transaction, String> categoriser = txn -> {
-            double amt = txn.getAmount();
-            String size = amt >= 1000 ? "LARGE" : amt >= 500 ? "MEDIUM" : "SMALL";
-            return size + " " + txn.getType();
-        };
-
-        for (Transaction txn : transactions) {
-            String category = categoriser.apply(txn);
-            System.out.println(txn.getTxnId() + " \u2192 " + category);
-        }
+        // TODO 3: Create a Function<Transaction, String> called "categoriser"
+        // It should return:
+        //   "LARGE " + type   if amount >= 1000
+        //   "MEDIUM " + type  if amount >= 500
+        //   "SMALL " + type   otherwise
+        // Loop through transactions, apply categoriser, print:
+        //   "TXN-001 -> LARGE DEPOSIT"
     }
 }

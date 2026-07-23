@@ -10,13 +10,15 @@ public class FixedDepositAccount extends Account implements InterestBearing {
         this.interestRate = interestRate;
     }
 
+    // TODO: Implement calculateInterest() and applyInterest()
+    // No tax — this class does NOT implement Taxable
     @Override
     public double calculateInterest() {
-        return balance * interestRate / 100;
+        // TODO: Implement this method
     }
 
     @Override
     public void applyInterest() {
-        balance += calculateInterest();
+        // TODO: Implement this method
     }
 }

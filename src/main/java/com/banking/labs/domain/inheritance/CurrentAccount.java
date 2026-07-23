@@ -6,20 +6,21 @@ public class CurrentAccount extends BankAccount {
 
     public CurrentAccount(String accountNumber, String holderName,
                           double balance, double overdraftLimit) {
-        super(accountNumber, holderName, balance);
-        this.overdraftLimit = overdraftLimit;
+        // TODO: Write the constructor
+        // Accept accountNumber, holderName, balance, overdraftLimit
+        // Call super(...) for the first three
     }
 
     @Override
     public void withdraw(double amount) {
-        if (amount > 0 && (balance - amount) >= -overdraftLimit) {
-            balance -= amount;
-        }
+        // TODO: Override withdraw()
+        // CurrentAccount allows going negative, but only up to -overdraftLimit
+        // So: if (balance - amount >= -overdraftLimit) allow the withdrawal
     }
 
     @Override
     public String getDetails() {
-        return String.format("Current  | %s | %-7s | Balance: %.2f  | Overdraft: %.2f",
-            getAccountNumber(), getHolderName(), balance, overdraftLimit);
+        // TODO: Override getDetails()
+        // Format: "Current  | ACC-002 | Bob     | Balance: 500.00  | Overdraft: 200.00"
     }
 }

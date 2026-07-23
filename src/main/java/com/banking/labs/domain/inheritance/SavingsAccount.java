@@ -6,17 +6,20 @@ public class SavingsAccount extends BankAccount {
 
     public SavingsAccount(String accountNumber, String holderName,
                           double balance, double interestRate) {
-        super(accountNumber, holderName, balance);
-        this.interestRate = interestRate;
+        // TODO: Write the constructor
+        // It must accept accountNumber, holderName, balance, AND interestRate
+        // Call super(...) for the first three, then set interestRate
     }
 
     public void applyInterest() {
-        balance = balance * (1 + interestRate / 100);
+        // TODO: Write applyInterest()
+        // Multiply balance by (1 + interestRate / 100)
+        // e.g. 4.5% rate on 1500.00 -> 1500.00 * 1.045 = 1567.50
     }
 
     @Override
     public String getDetails() {
-        return String.format("Savings  | %s | %-7s | Balance: %.2f | Rate: %.1f%%",
-            getAccountNumber(), getHolderName(), balance, interestRate);
+        // TODO: Override getDetails() to include the interest rate
+        // Format: "Savings  | ACC-001 | Alice   | Balance: 1000.00 | Rate: 4.5%"
     }
 }

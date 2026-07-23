@@ -12,49 +12,39 @@ public class Lab05_LedgerLookup {
 
     public static void main(String[] args) {
 
-        Map<String, Account> registry = new LinkedHashMap<>();
-        registry.put("ACC-001", new Account("ACC-001", "Alice", 0.00));
-        registry.put("ACC-002", new Account("ACC-002", "Bob", 0.00));
+        // TODO 1: Create a HashMap<String, Account> called "registry"
+        // Add two accounts:
+        //   "ACC-001" -> new Account("ACC-001", "Alice", 0.00)
+        //   "ACC-002" -> new Account("ACC-002", "Bob", 0.00)
 
-        System.out.println("=== Account Registry ===");
-        for (String key : registry.keySet()) {
-            Account acc = registry.get(key);
-            System.out.printf("%s | %-7s | Balance: %.2f%n",
-                acc.getAccountNumber(), acc.getHolderName(), acc.getBalance());
-        }
 
-        List<Transaction> ledger = new ArrayList<>();
-        ledger.add(new Transaction("TXN-001", "ACC-001", "DEPOSIT", 1000.00));
-        ledger.add(new Transaction("TXN-002", "ACC-001", "WITHDRAWAL", 200.00));
-        ledger.add(new Transaction("TXN-003", "ACC-002", "DEPOSIT", 500.00));
-        ledger.add(new Transaction("TXN-004", "ACC-001", "DEPOSIT", 300.00));
+        // TODO 2: Print the account registry
+        // Format: "ACC-001 | Alice   | Balance: 0.00"
+        // Use registry.keySet() to iterate
 
-        System.out.println("=== Transaction Ledger ===");
-        for (Transaction txn : ledger) {
-            String sign = txn.getType().equals("DEPOSIT") ? "+" : "-";
-            System.out.printf("%s | %s | %-10s | %s%.2f%n",
-                txn.getTxnId(), txn.getAccountNumber(), txn.getType(), sign, txn.getAmount());
-        }
 
-        System.out.println("=== Processing Transactions ===");
-        for (Transaction txn : ledger) {
-            Account acc = registry.get(txn.getAccountNumber());
+        // TODO 3: Create an ArrayList<Transaction> called "ledger"
+        // Add these transactions IN ORDER:
+        //   TXN-001 | ACC-001 | DEPOSIT    | 1000.00
+        //   TXN-002 | ACC-001 | WITHDRAWAL | 200.00
+        //   TXN-003 | ACC-002 | DEPOSIT    | 500.00
+        //   TXN-004 | ACC-001 | DEPOSIT    | 300.00
 
-            if (txn.getType().equals("DEPOSIT")) {
-                acc.deposit(txn.getAmount());
-            } else if (txn.getType().equals("WITHDRAWAL")) {
-                acc.withdraw(txn.getAmount());
-            }
 
-            System.out.printf("%s | %s | %-10s | Balance: %.2f%n",
-                txn.getTxnId(), txn.getAccountNumber(), "Processed", acc.getBalance());
-        }
+        // TODO 4: Print the ledger
+        // Format: "TXN-001 | ACC-001 | DEPOSIT    | +1000.00"
+        // Hint: Use + for DEPOSIT, - for WITHDRAWAL
 
-        System.out.println("=== Final Account Balances ===");
-        for (String key : registry.keySet()) {
-            Account acc = registry.get(key);
-            System.out.printf("%s | %-7s | Balance: %.2f%n",
-                acc.getAccountNumber(), acc.getHolderName(), acc.getBalance());
-        }
+
+        // TODO 5: Process each transaction
+        // For each transaction in the ledger:
+        //   1. Look up the account: registry.get(txn.getAccountNumber())
+        //   2. If DEPOSIT -> account.deposit(amount)
+        //      If WITHDRAWAL -> account.withdraw(amount)
+        //   3. Print: "TXN-001 | ACC-001 | Processed  | Balance: 1000.00"
+
+
+        // TODO 6: Print final account balances
+        // Format: "ACC-001 | Alice   | Balance: 1100.00"
     }
 }

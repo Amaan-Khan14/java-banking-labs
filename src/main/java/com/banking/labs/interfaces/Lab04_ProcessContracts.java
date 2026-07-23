@@ -14,33 +14,31 @@ public class Lab04_ProcessContracts {
         CurrentAccount current = new CurrentAccount("ACC-002", "Bob", 500.00, 50.00);
         FixedDepositAccount fixed = new FixedDepositAccount("ACC-003", "Carol", 4000.00, 5.5);
 
-        InterestBearing[] eligible = { savings, fixed };
+        // TODO 1: Create an InterestBearing[] array
+        // Store ONLY savings and fixed (current does NOT implement InterestBearing)
+        // InterestBearing[] eligible = { savings, fixed };
+
 
         System.out.println("=== Interest Processing Pipeline ===");
 
         double totalYearly = 0;
 
-        for (InterestBearing ib : eligible) {
-            Account acc = (Account) ib;
-            double monthly = ib.calculateInterest();
-            double yearly = ib.estimateYearlyInterest();
+        // TODO 2: Loop through the InterestBearing[] array
+        // For each account, call:
+        //   - calculateInterest()    (abstract method)
+        //   - estimateYearlyInterest()  (default method)
+        // Print: "ACC-001 | Alice   | Monthly: 45.00   | Yearly: 540.00"
+        //
+        // HINT: You need the account number and holder name.
+        //       Cast to Account to access getAccountNumber() and getHolderName().
 
-            System.out.printf("%s | %-7s | Monthly: %-8.2f| Yearly: %.2f%n",
-                acc.getAccountNumber(), acc.getHolderName(), monthly, yearly);
-
-            totalYearly += yearly;
-        }
 
         System.out.println("------------------------------");
         System.out.printf("Total yearly projection: %.2f%n", totalYearly);
         System.out.println("------------------------------");
 
-        System.out.println("=== After applying interest ===");
-        for (InterestBearing ib : eligible) {
-            ib.applyInterest();
-            Account acc = (Account) ib;
-            System.out.printf("%s | %-7s | New balance: %.2f%n",
-                acc.getAccountNumber(), acc.getHolderName(), acc.getBalance());
-        }
+        // TODO 3: Apply interest to each account
+        // Call applyInterest(), then print the new balance
+        // Print: "ACC-001 | Alice   | New balance: 1045.00"
     }
 }

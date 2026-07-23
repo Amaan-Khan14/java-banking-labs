@@ -12,18 +12,24 @@ public class SavingsAccount extends Account implements InterestBearing, Taxable 
         this.taxRate = 0.10;
     }
 
+    // TODO: Implement calculateInterest()
+    // Return: balance * interestRate / 100
     @Override
     public double calculateInterest() {
-        return balance * interestRate / 100;
+        // TODO: Implement this method
     }
 
+    // TODO: Implement applyInterest()
+    // Add calculateInterest() to balance
     @Override
     public void applyInterest() {
-        balance += calculateInterest();
+        // TODO: Implement this method
     }
 
+    // TODO: Implement calculateTax()
+    // Return: calculateInterest() * taxRate
     @Override
     public double calculateTax() {
-        return calculateInterest() * taxRate;
+        // TODO: Implement this method
     }
 }

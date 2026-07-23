@@ -2,6 +2,7 @@ package com.banking.labs.concurrency;
 
 public class Lab09_ConcurrentBanking {
 
+    // Shared mutable state
     private static double unsafeBalance = 1000.00;
     private static double safeBalance = 1000.00;
 
@@ -9,68 +10,53 @@ public class Lab09_ConcurrentBanking {
 
         System.out.println("=== Concurrent Banking Demo ===");
 
+        // === STEP 1: Race condition ===
         System.out.println("--- Step 1: Race Condition (Unsynchronized) ---");
 
-        Runnable unsafeTask = () -> {
-            for (int i = 0; i < 1000; i++) {
-                unsafeBalance += 1.0;
-            }
-        };
+        // TODO 1: Create a Runnable that deposits 1.00 x 1000 times
+        // into unsafeBalance WITHOUT synchronization
+        // Runnable unsafeTask = () -> { ... }
 
-        System.out.printf("Starting balance: %.2f%n", unsafeBalance);
-        System.out.println("Running 2 threads x 1000 deposits of 1.00 each...");
 
-        Thread t1 = new Thread(unsafeTask);
-        Thread t2 = new Thread(unsafeTask);
-        t1.start();
-        t2.start();
-        t1.join();
-        t2.join();
+        // TODO 2: Create two threads with unsafeTask
+        // Start both, join both
+        // Print: "Starting balance: 1000.00"
+        //        "Running 2 threads x 1000 deposits of 1.00 each..."
+        //        "Threads finished."
+        //        "Expected balance: 3000.00"
+        //        "Result: UNSAFE — balance is likely less than expected due to thread interference"
 
-        System.out.println("Threads finished.");
-        System.out.println("Expected balance: 3000.00");
-        System.out.println("Result: UNSAFE \u2014 balance is likely less than expected due to thread interference");
 
+        // === STEP 2: Synchronized fix ===
         System.out.println("---");
         System.out.println("--- Step 2: Fix with synchronized ---");
 
-        Runnable safeTask = () -> {
-            for (int i = 0; i < 1000; i++) {
-                synchronized (Lab09_ConcurrentBanking.class) {
-                    safeBalance += 1.0;
-                }
-            }
-        };
+        // TODO 3: Create a Runnable that deposits 1.00 x 1000 times
+        // into safeBalance WITH a synchronized block
+        // Runnable safeTask = () -> {
+        //     for (int i = 0; i < 1000; i++) {
+        //         synchronized (Lab09_ConcurrentBanking.class) {
+        //             safeBalance += 1.0;
+        //         }
+        //     }
+        // };
 
-        System.out.printf("Starting balance: %.2f%n", safeBalance);
-        System.out.println("Running 2 threads x 1000 deposits of 1.00 each (synchronized)...");
 
-        Thread t3 = new Thread(safeTask);
-        Thread t4 = new Thread(safeTask);
-        t3.start();
-        t4.start();
-        t3.join();
-        t4.join();
+        // TODO 4: Create two threads with safeTask
+        // Start both, join both
+        // Print: "Starting balance: 1000.00"
+        //        "Running 2 threads x 1000 deposits of 1.00 each (synchronized)..."
+        //        "Threads finished."
+        //        "Expected balance: 3000.00"
+        //        "Actual balance:   3000.00"
+        //        "Status:           THREAD SAFE"
 
-        System.out.println("Threads finished.");
-        System.out.println("Expected balance: 3000.00");
-        System.out.printf("Actual balance:   %.2f%n", safeBalance);
-        System.out.println("Status:           THREAD SAFE");
 
+        // === STEP 3: GC Checkpoint ===
         System.out.println("---");
         System.out.println("--- Step 3: Garbage Collection Checkpoint ---");
 
-        Object temp1 = new Object();
-        Object temp2 = new Object();
-        Object temp3 = new Object();
-
-        System.out.println("Created 3 temporary accounts.");
-        temp1 = null;
-        temp2 = null;
-        temp3 = null;
-        System.out.println("Set all references to null.");
-        System.out.println("These objects are now eligible for garbage collection.");
-        System.gc();
-        System.out.println("Called System.gc() \u2014 JVM may or may not collect immediately.");
+        // TODO 5: Create 3 temporary Account objects, then null them
+        // Print the GC checkpoint messages
     }
 }

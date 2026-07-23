@@ -22,6 +22,13 @@ public class Transaction implements Comparable<Transaction> {
 
     @Override
     public int compareTo(Transaction other) {
-        return Double.compare(other.amount, this.amount);
+        // TODO: Implement compareTo(Transaction other)
+        // Sort DESCENDING by amount (highest first)
+        // Return positive if THIS amount > OTHER amount
+        // Return negative if THIS amount < OTHER amount
+        // Return 0 if equal
+        //
+        // HINT: For descending order, subtract OTHER from THIS:
+        //   return Double.compare(other.amount, this.amount);
     }
 }
